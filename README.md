@@ -2,7 +2,7 @@
 
 Премиальный лендинг для точки продажи Apple-техники на Горбушкином дворе.
 
-**Demo:** _adding after Cloudflare Pages deploy_
+**Demo:** [hypeshop.pages.dev](https://hypeshop.pages.dev)
 
 ## Stack
 
