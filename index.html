@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050608" />
+  <title>HypeShop — техника Apple в Москве. Горбушкин двор</title>
+  <meta name="description" content="iPhone, MacBook, iPad, AirPods и Apple Watch в наличии в Москве. Выдача в день обращения на Горбушкином дворе." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+</head>
+<body>
+
+  <!-- Preloader / intro animation -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__mark" viewBox="0 0 170 200" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="preGrad" cx=".35" cy=".3" r=".9">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".5" stop-color="#bfe6ff"/>
+            <stop offset="1" stop-color="#4F8BFF"/>
+          </radialGradient>
+        </defs>
+        <path d="M125 105c-.1-19 15.5-28 16.2-28.4-8.8-12.9-22.6-14.7-27.5-14.9-11.7-1.2-22.8 6.9-28.7 6.9-5.9 0-15-6.7-24.8-6.5C46.9 62.3 35 69.7 28.4 81.1c-13.5 23.4-3.5 58.1 9.6 77.1 6.4 9.3 14 19.7 24 19.3 9.6-.4 13.3-6.2 24.8-6.2 11.5 0 14.9 6.2 24.9 6 10.3-.2 16.9-9.4 23.2-18.7 7.3-10.7 10.4-21.1 10.5-21.6-.2-.1-20.2-7.8-20.4-31Z" fill="url(#preGrad)"/>
+        <path d="M107 39.4c5.3-6.4 8.9-15.4 7.9-24.4-7.6.3-16.8 5.1-22.3 11.5-4.9 5.7-9.2 14.8-8.1 23.6 8.5.6 17.2-4.3 22.5-10.7Z" fill="url(#preGrad)"/>
+      </svg>
+      <span class="preloader__brand">Hype<span class="preloader__accent">Shop</span></span>
+      <span class="preloader__tag mono">МОСКВА · ГОРБУШКИН ДВОР</span>
+      <div class="preloader__bar"><span class="preloader__bar-fill"></span></div>
+    </div>
+    <div class="preloader__wipe"></div>
+  </div>
+
+  <!-- Background atmosphere (global, fixed, behind everything) -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <canvas class="bg-canvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="HypeShop">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M17.5 12.6c0-2.8 2.3-4.2 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.7-1-1.9 0-3.7 1.1-4.6 2.8-2 3.5-.5 8.7 1.4 11.5.9 1.4 2 2.9 3.5 2.8 1.4-.1 1.9-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.7 1.1-1.6 1.5-3.1 1.5-3.2 0 0-2.9-1.1-3-4.4Z" fill="currentColor"/>
+            <path d="M14.9 4.5c.8-1 1.3-2.3 1.2-3.6-1.1 0-2.5.7-3.3 1.7-.7.9-1.4 2.2-1.2 3.5 1.3.1 2.5-.6 3.3-1.6Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo__text">Hype<span class="logo__accent">Shop</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Главное меню">
+        <a href="#catalog">Каталог</a>
+        <a href="#why">Почему мы</a>
+        <a href="#hits">Хиты</a>
+        <a href="#about">О нас</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="nav__cta">
+        <a href="https://t.me/" class="btn btn--ghost" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="m22 3-9.3 18.4-2.6-8L2 10.7 22 3Zm-3.8 3.4-9.3 7.2 1.1 3.4 8.2-10.6Z"/></svg>
+          Telegram
+        </a>
+      </div>
+
+      <button class="nav__burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero__overlay" aria-hidden="true">
+        <div class="hero__beam hero__beam--1"></div>
+        <div class="hero__beam hero__beam--2"></div>
+        <div class="hero__beam hero__beam--3"></div>
+      </div>
+
+      <canvas class="hero__sparkles" aria-hidden="true"></canvas>
+
+      <div class="hero__apple" aria-hidden="true">
+        <div class="hero__apple-halo"></div>
+        <div class="hero__apple-halo hero__apple-halo--2"></div>
+        <canvas class="hero__apple-canvas"></canvas>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="eyebrow" data-reveal>
+          <span class="eyebrow__dot"></span>
+          <span class="mono">МОСКВА · ГОРБУШКИН ДВОР</span>
+        </div>
+
+        <h1 class="display" data-reveal>
+          <span class="display__line">Apple, который хочется</span>
+          <span class="display__line display__accent">забрать сегодня.</span>
+        </h1>
+
+        <p class="lede" data-reveal>
+          iPhone, MacBook, AirPods и Apple Watch — в наличии в Москве. Выдача в день обращения.
+        </p>
+
+        <div class="hero__cta" data-reveal>
+          <a href="#catalog" class="btn btn--primary">
+            <span>Смотреть каталог</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn--glass">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m22 3-9.3 18.4-2.6-8L2 10.7 22 3Z"/></svg>
+            <span>Написать в Telegram</span>
+          </a>
+        </div>
+
+        <ul class="hero__chips mono" data-reveal>
+          <li><span class="chip-dot"></span>Оригинал · проверка serial</li>
+          <li><span class="chip-dot"></span>Выдача день‑в‑день</li>
+          <li><span class="chip-dot"></span>Гарантия · обмен</li>
+        </ul>
+
+        <div class="hero__scroll mono" data-reveal aria-hidden="true">
+          <span>Прокрути ниже</span>
+          <span class="hero__scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Models marquee — between hero and catalog -->
+    <div class="strip-marquee" aria-hidden="true">
+      <div class="marquee">
+        <span>iPhone 15 Pro Max <em>·</em> MacBook Pro M4 <em>·</em> AirPods Pro 2 <em>·</em> Apple Watch Series 10 <em>·</em> iPad Pro M4 <em>·</em> AirPods Max <em>·</em> Apple Vision Pro <em>·</em>&nbsp;</span>
+        <span>iPhone 15 Pro Max <em>·</em> MacBook Pro M4 <em>·</em> AirPods Pro 2 <em>·</em> Apple Watch Series 10 <em>·</em> iPad Pro M4 <em>·</em> AirPods Max <em>·</em> Apple Vision Pro <em>·</em>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ===================== CATEGORIES ===================== -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span class="mono">/ 01 — КАТАЛОГ</span></span>
+          <h2 class="h2" data-reveal>Выбирай категорию.<br/><span class="muted">Всё — в наличии.</span></h2>
+        </header>
+
+        <div class="cat-hint" aria-hidden="true">
+          <span>СВАЙП ВПРАВО</span>
+          <svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h18M14 1l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cat-grid">
+          <a class="cat" href="#" data-reveal>
+            <div class="cat__media">
+              <img src="assets/iphone-15-pro.png" alt="iPhone 15 Pro" loading="lazy" />
+            </div>
+            <div class="cat__body">
+              <span class="cat__num mono">01</span>
+              <h3 class="cat__title">iPhone</h3>
+              <span class="cat__meta mono">15 / 15 PLUS / PRO / PRO MAX</span>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <a class="cat" href="#" data-reveal>
+            <div class="cat__media">
+              <img src="assets/macbook-pro.png" alt="MacBook Pro" loading="lazy" />
+            </div>
+            <div class="cat__body">
+              <span class="cat__num mono">02</span>
+              <h3 class="cat__title">MacBook</h3>
+              <span class="cat__meta mono">AIR M3 / PRO M4</span>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <a class="cat" href="#" data-reveal>
+            <div class="cat__media">
+              <img src="assets/ipad-pro.png" alt="iPad Pro" loading="lazy" />
+            </div>
+            <div class="cat__body">
+              <span class="cat__num mono">03</span>
+              <h3 class="cat__title">iPad</h3>
+              <span class="cat__meta mono">AIR / PRO M4 / MINI</span>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <a class="cat" href="#" data-reveal>
+            <div class="cat__media">
+              <img src="assets/airpods-pro.png" alt="AirPods Pro 2" loading="lazy" />
+            </div>
+            <div class="cat__body">
+              <span class="cat__num mono">04</span>
+              <h3 class="cat__title">AirPods</h3>
+              <span class="cat__meta mono">PRO 2 / MAX / 4</span>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <a class="cat" href="#" data-reveal>
+            <div class="cat__media">
+              <img src="assets/apple-watch.png" alt="Apple Watch Series 10" loading="lazy" />
+            </div>
+            <div class="cat__body">
+              <span class="cat__num mono">05</span>
+              <h3 class="cat__title">Apple Watch</h3>
+              <span class="cat__meta mono">SERIES 10 / ULTRA 2 / SE</span>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <a class="cat" href="#" data-reveal>
+            <div class="cat__media">
+              <img src="assets/airpods-max.png" alt="AirPods Max и аксессуары" loading="lazy" />
+            </div>
+            <div class="cat__body">
+              <span class="cat__num mono">06</span>
+              <h3 class="cat__title">Аксессуары</h3>
+              <span class="cat__meta mono">ЗАРЯДКИ · КЕЙСЫ · КАБЕЛИ</span>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WHY ===================== -->
+    <section class="section" id="why">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <span class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span class="mono">/ 02 — ПОЧЕМУ HYPESHOP</span></span>
+            <h2 class="h2" data-reveal>Без лишних<br/>наценок и схем.</h2>
+          </div>
+          <p class="muted lede" data-reveal>
+            Мы не «ещё один магазин». Мы — точка, где техника Apple идёт по адекватной цене,
+            с проверкой и выдачей в день обращения.
+          </p>
+        </header>
+
+        <ul class="why-grid">
+          <li class="why" data-reveal>
+            <span class="why__num mono">01</span>
+            <h3>Проверка оригинальности</h3>
+            <p>Каждое устройство — с проверкой serial и активации. Никаких сюрпризов.</p>
+          </li>
+          <li class="why" data-reveal>
+            <span class="why__num mono">02</span>
+            <h3>Только актуальные модели</h3>
+            <p>Свежие линейки Apple. Никакого «прошлогоднего стока под видом нового».</p>
+          </li>
+          <li class="why" data-reveal>
+            <span class="why__num mono">03</span>
+            <h3>Выдача день‑в‑день</h3>
+            <p>Горбушкин двор, Москва. Пишете в Telegram — забираете сегодня.</p>
+          </li>
+          <li class="why" data-reveal>
+            <span class="why__num mono">04</span>
+            <h3>Цены без наценок</h3>
+            <p>Прямые поставки. Платите за устройство, а не за бренд магазина.</p>
+          </li>
+          <li class="why" data-reveal>
+            <span class="why__num mono">05</span>
+            <h3>Всегда в наличии</h3>
+            <p>Ходовые модели — на полке. Без «приедет через 3 недели».</p>
+          </li>
+          <li class="why" data-reveal>
+            <span class="why__num mono">06</span>
+            <h3>Поддержка после</h3>
+            <p>Гарантия, обмен, помощь с настройкой и переносом данных.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== HITS ===================== -->
+    <section class="section" id="hits">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <span class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span class="mono">/ 03 — ХИТЫ ПРОДАЖ</span></span>
+            <h2 class="h2" data-reveal>Что забирают<br/>чаще всего.</h2>
+          </div>
+          <a href="#contacts" class="link-arrow mono" data-reveal>
+            Уточнить наличие
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </header>
+
+        <div class="hit-grid">
+
+          <article class="hit" data-reveal>
+            <div class="hit__media">
+              <div class="hit__glow"></div>
+              <img src="assets/iphone-15-pro.png" alt="iPhone 15 Pro" loading="lazy" />
+            </div>
+            <div class="hit__body">
+              <span class="hit__tag mono">/ В НАЛИЧИИ</span>
+              <h3>iPhone 15 Pro Max</h3>
+              <p>Titanium · A17 Pro · камера 5×. Флагман сезона.</p>
+              <span class="hit__cta mono">
+                Узнать цену
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="hit" data-reveal>
+            <div class="hit__media">
+              <div class="hit__glow"></div>
+              <img src="assets/macbook-pro.png" alt="MacBook Pro Space Black" loading="lazy" />
+            </div>
+            <div class="hit__body">
+              <span class="hit__tag mono">/ ХИТ СЕЗОНА</span>
+              <h3>MacBook Pro M4</h3>
+              <p>Space Black · до 24 часов автономии. Студия в рюкзаке.</p>
+              <span class="hit__cta mono">
+                Узнать цену
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="hit" data-reveal>
+            <div class="hit__media">
+              <div class="hit__glow"></div>
+              <img src="assets/airpods-pro.png" alt="AirPods Pro 2" loading="lazy" />
+            </div>
+            <div class="hit__body">
+              <span class="hit__tag mono">/ В НАЛИЧИИ</span>
+              <h3>AirPods Pro 2</h3>
+              <p>Активное шумоподавление · USB‑C · Lossless.</p>
+              <span class="hit__cta mono">
+                Узнать цену
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="hit" data-reveal>
+            <div class="hit__media">
+              <div class="hit__glow"></div>
+              <img src="assets/apple-watch.png" alt="Apple Watch Series 10" loading="lazy" />
+            </div>
+            <div class="hit__body">
+              <span class="hit__tag mono">/ В НАЛИЧИИ</span>
+              <h3>Apple Watch Series 10</h3>
+              <p>Тоньше · ярче · быстрее. Для тех, кто не сидит на месте.</p>
+              <span class="hit__cta mono">
+                Узнать цену
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
+      <div class="container about__wrap">
+        <div class="about__copy">
+          <span class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span class="mono">/ 04 — О HYPESHOP</span></span>
+          <h2 class="h2" data-reveal>В самом сердце<br/>tech‑Москвы.</h2>
+          <p class="lede" data-reveal>
+            HypeShop — это не просто магазин. Это точка, где техника Apple
+            становится доступной без переплат и сложных схем. Мы работаем
+            в самом сердце московского tech‑рынка — на Горбушкином дворе.
+          </p>
+          <div class="about__stats" data-reveal>
+            <div>
+              <span class="num mono">3 000+</span>
+              <span class="muted">довольных клиентов</span>
+            </div>
+            <div>
+              <span class="num mono">24 ч</span>
+              <span class="muted">от заявки до выдачи</span>
+            </div>
+            <div>
+              <span class="num mono">100 %</span>
+              <span class="muted">оригинал · проверка</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="about__card" data-reveal>
+          <div class="about__card-inner">
+            <span class="mono muted">/ ГОРБУШКИН ДВОР · МОСКВА</span>
+            <h3>Самовывоз<br/>день‑в‑день</h3>
+            <ul>
+              <li><span class="dot"></span>Метро Багратионовская, 5 мин пешком</li>
+              <li><span class="dot"></span>Открыто 10:00 — 22:00, без выходных</li>
+              <li><span class="dot"></span>Можно посмотреть устройство до оплаты</li>
+            </ul>
+            <a href="#contacts" class="btn btn--glass btn--full">
+              Построить маршрут
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== REVIEWS ===================== -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <span class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span class="mono">/ 05 — ОТЗЫВЫ</span></span>
+            <h2 class="h2" data-reveal>Что говорят<br/>клиенты HypeShop.</h2>
+          </div>
+          <div class="rating mono" data-reveal>
+            <span class="rating__num">4.9</span>
+            <span class="rating__stars" aria-hidden="true">★★★★★</span>
+            <span class="rating__meta muted">/ Avito · Telegram · Я.Карты</span>
+          </div>
+        </header>
+
+        <div class="review-grid">
+          <article class="review" data-reveal>
+            <div class="review__top">
+              <span class="avatar" aria-hidden="true">М</span>
+              <div>
+                <span class="review__name">Михаил</span>
+                <span class="review__meta mono">/ iPhone 15 Pro</span>
+              </div>
+              <span class="review__rate mono">5.0</span>
+            </div>
+            <p>Зашёл в обед — вышел с новым телефоном. Ребята проверили serial при мне, упаковали как надо.</p>
+          </article>
+
+          <article class="review" data-reveal>
+            <div class="review__top">
+              <span class="avatar" aria-hidden="true">А</span>
+              <div>
+                <span class="review__name">Анна</span>
+                <span class="review__meta mono">/ MacBook Air M3</span>
+              </div>
+              <span class="review__rate mono">5.0</span>
+            </div>
+            <p>Сравнивала цены неделю. У HypeShop оказалось дешевле, чем в DNS, и в наличии. Помогли с переносом данных.</p>
+          </article>
+
+          <article class="review" data-reveal>
+            <div class="review__top">
+              <span class="avatar" aria-hidden="true">Д</span>
+              <div>
+                <span class="review__name">Дмитрий</span>
+                <span class="review__meta mono">/ AirPods Pro 2</span>
+              </div>
+              <span class="review__rate mono">5.0</span>
+            </div>
+            <p>Брал в подарок жене. Коробка запечатана, проверили при мне через приложение. Всё чётко.</p>
+          </article>
+
+          <article class="review" data-reveal>
+            <div class="review__top">
+              <span class="avatar" aria-hidden="true">Е</span>
+              <div>
+                <span class="review__name">Екатерина</span>
+                <span class="review__meta mono">/ Apple Watch Series 10</span>
+              </div>
+              <span class="review__rate mono">4.9</span>
+            </div>
+            <p>Долго выбирала между Series 10 и Ultra. Менеджер не давил — просто показал оба. Купила Series и не жалею.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTS ===================== -->
+    <section class="section section--contacts" id="contacts">
+      <div class="container">
+        <div class="contacts">
+          <div class="contacts__copy">
+            <span class="eyebrow" data-reveal><span class="eyebrow__dot"></span><span class="mono">/ 06 — КОНТАКТЫ</span></span>
+            <h2 class="h2" data-reveal>Напишите.<br/>Заберёте сегодня.</h2>
+            <p class="lede muted" data-reveal>Ответим в Telegram или WhatsApp в течение пары минут. Цены, наличие, бронь — всё по делу.</p>
+
+            <div class="contacts__cta" data-reveal>
+              <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn--primary">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m22 3-9.3 18.4-2.6-8L2 10.7 22 3Z"/></svg>
+                Telegram
+              </a>
+              <a href="https://wa.me/" target="_blank" rel="noopener" class="btn btn--glass">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.4 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5l1 2.4c.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.4-.5.5-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.5 1.4 1.2 2.5 1.6 2.9 1.8.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.4-.3.7-.2.3.1 2 .9 2.3 1.1.3.2.6.2.7.4.1.2.1.9-.1 1.5Z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <aside class="contacts__card" data-reveal>
+            <a class="contacts__map" href="https://yandex.ru/maps/?text=Горбушкин+двор+Москва+Барклая+8" target="_blank" rel="noopener" aria-label="Открыть в Яндекс.Картах">
+              <img src="assets/yandex-map.png" alt="Карта: Горбушкин двор, ул. Барклая 8, Москва" loading="lazy" />
+              <div class="contacts__pin" aria-hidden="true">
+                <span class="pin__pulse"></span>
+                <span class="pin__dot"></span>
+              </div>
+              <div class="contacts__map-overlay">
+                <span class="mono">/ ОТКРЫТЬ В Я.КАРТАХ</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </a>
+
+            <div class="contacts__info">
+              <span class="mono muted">/ АДРЕС</span>
+              <p class="contacts__addr">ТЦ «Горбушкин двор»<br/>ул. Барклая, 8, Москва</p>
+              <ul class="contacts__list mono">
+                <li><span>Метро</span><span>Багратионовская · 5 мин</span></li>
+                <li><span>Часы</span><span>10:00 — 22:00</span></li>
+                <li><span>Telegram</span><span>@hypeshop</span></li>
+                <li><span>WhatsApp</span><span>+7 ___ ___ __ __</span></li>
+              </ul>
+              <a href="https://yandex.ru/maps/?text=Горбушкин+двор+Москва+Барклая+8" target="_blank" rel="noopener" class="btn btn--glass btn--full">
+                Построить маршрут
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.5 12.6c0-2.8 2.3-4.2 2.4-4.2-1.3-1.9-3.3-2.2-4-2.2-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.7-1-1.9 0-3.7 1.1-4.6 2.8-2 3.5-.5 8.7 1.4 11.5.9 1.4 2 2.9 3.5 2.8 1.4-.1 1.9-.9 3.6-.9 1.7 0 2.2.9 3.7.9 1.5 0 2.5-1.4 3.4-2.7 1.1-1.6 1.5-3.1 1.5-3.2 0 0-2.9-1.1-3-4.4Z"/></svg>
+        </span>
+        <span class="logo__text">Hype<span class="logo__accent">Shop</span></span>
+      </a>
+
+      <p class="muted footer__tag">Техника Apple в Москве. Горбушкин двор · 2025</p>
+
+      <ul class="footer__links mono">
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#why">Гарантии</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+        <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="script.js"></script>
+</body>
+</html>
