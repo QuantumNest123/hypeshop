@@ -97,12 +97,15 @@
         <canvas class="hero__apple-canvas"></canvas>
       </div>
 
-      <div class="container hero__inner">
-        <div class="eyebrow" data-reveal>
-          <span class="eyebrow__dot"></span>
-          <span class="mono">МОСКВА · ГОРБУШКИН ДВОР</span>
-        </div>
+      <!-- Eyebrow lives OUTSIDE .hero__inner so it can be absolute-positioned
+           relative to .hero on desktop (under the nav center links). On mobile
+           it stays in flow as the first item of the hero flex column. -->
+      <div class="eyebrow hero__eyebrow" data-reveal>
+        <span class="eyebrow__dot"></span>
+        <span class="mono">МОСКВА · ГОРБУШКИН ДВОР</span>
+      </div>
 
+      <div class="container hero__inner">
         <h1 class="display" data-reveal>
           <span class="display__line">Apple, который хочется</span>
           <span class="display__line display__accent">забрать сегодня.</span>
@@ -125,17 +128,20 @@
           </a>
         </div>
 
-        <ul class="hero__chips mono" data-reveal>
-          <li><span class="chip-dot"></span>Оригинал · проверка serial</li>
-          <li><span class="chip-dot"></span>Выдача день‑в‑день</li>
-          <li><span class="chip-dot"></span>Гарантия · обмен</li>
-        </ul>
-
         <div class="hero__scroll mono" data-reveal aria-hidden="true">
           <span>Прокрути ниже</span>
           <span class="hero__scroll-line"></span>
         </div>
       </div>
+
+      <!-- Trust line — sibling of .hero__inner so on desktop it can pin to the
+           bottom of .hero (right above the marquee). On mobile it's a normal
+           flex child appearing after .hero__inner. -->
+      <ul class="hero__chips mono" data-reveal>
+        <li><span class="chip-dot"></span>Оригинал · проверка serial</li>
+        <li><span class="chip-dot"></span>Выдача день‑в‑день</li>
+        <li><span class="chip-dot"></span>Гарантия · обмен</li>
+      </ul>
     </section>
 
     <!-- Models marquee — between hero and catalog -->
@@ -545,6 +551,22 @@
     </section>
 
   </main>
+
+  <!-- Floating Telegram badge — phone-only (CSS-gated to max-width: 767px),
+       dismissable, persists dismissal via localStorage. -->
+  <aside class="floating-tg" id="floatingTg" hidden aria-label="Контакт в Telegram">
+    <a href="https://t.me/" target="_blank" rel="noopener" class="floating-tg__link">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="m22 3-9.3 18.4-2.6-8L2 10.7 22 3Z"/>
+      </svg>
+      <span>Написать в&nbsp;Telegram</span>
+    </a>
+    <button class="floating-tg__close" type="button" aria-label="Скрыть">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </aside>
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="footer">

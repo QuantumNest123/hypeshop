@@ -120,6 +120,37 @@
     });
   }
 
+  /* ---------- Floating Telegram badge (phone-only) ----------
+     Shows ~2.5s after load, dismissable, dismissal persists across visits. */
+  const floatingTg = document.getElementById('floatingTg');
+  if (floatingTg) {
+    const DISMISS_KEY = 'hsTgDismissed';
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(DISMISS_KEY) === '1'; } catch (_) {}
+    if (dismissed) {
+      floatingTg.remove();
+    } else {
+      const reveal = () => {
+        floatingTg.hidden = false;
+        // double rAF so the initial state (opacity 0, translateY) is committed
+        // before the transition triggers
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          floatingTg.classList.add('is-visible');
+        }));
+      };
+      const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 2500;
+      // Wait for preloader to finish (it locks scroll for ~2.7s)
+      if (document.readyState === 'complete') setTimeout(reveal, delay);
+      else window.addEventListener('load', () => setTimeout(reveal, delay));
+
+      floatingTg.querySelector('.floating-tg__close')?.addEventListener('click', () => {
+        floatingTg.classList.remove('is-visible');
+        try { localStorage.setItem(DISMISS_KEY, '1'); } catch (_) {}
+        setTimeout(() => floatingTg.remove(), 500);
+      });
+    }
+  }
+
   /* ---------- Catalog carousel: initial swipe-hint nudge ---------- */
   const catGrid = document.querySelector('.cat-grid');
   if (catGrid && matchMedia('(max-width: 639px)').matches) {
@@ -187,7 +218,13 @@
     };
 
     let t0 = performance.now();
+    // Throttle to ~30fps — metaballs move very slowly, no visual difference,
+    // halves draw cost on a canvas that spans the full viewport.
+    const FRAME_MS = 1000 / 30;
+    let lastDraw = 0;
     const tick = (now) => {
+      if (now - lastDraw < FRAME_MS) { raf = requestAnimationFrame(tick); return; }
+      lastDraw = now;
       const t = now * 0.001;
 
       // Dark base — bluish near-black so blobs blend nicely
@@ -366,9 +403,22 @@
     };
     sRaf = requestAnimationFrame(sTick);
 
+    // Pause when hero scrolls out of view (saves GPU once user scrolls away)
+    let sparklesInView = true;
+    const sparkleIO = new IntersectionObserver((entries) => {
+      const e = entries[0];
+      sparklesInView = e.isIntersecting;
+      if (!sparklesInView && sRaf) { cancelAnimationFrame(sRaf); sRaf = null; }
+      else if (sparklesInView && !sRaf && !document.hidden) {
+        sLast = performance.now();
+        sRaf = requestAnimationFrame(sTick);
+      }
+    }, { rootMargin: '120px' });
+    sparkleIO.observe(sparkles.parentElement || sparkles);
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && sRaf) { cancelAnimationFrame(sRaf); sRaf = null; }
-      else if (!document.hidden && !sRaf) { sLast = performance.now(); sRaf = requestAnimationFrame(sTick); }
+      else if (!document.hidden && !sRaf && sparklesInView) { sLast = performance.now(); sRaf = requestAnimationFrame(sTick); }
     });
   }
 
@@ -570,9 +620,22 @@
     };
     appleRaf = requestAnimationFrame(appleTick);
 
+    // Pause apple constellation when hero scrolls out of view
+    let appleInView = true;
+    const appleIO = new IntersectionObserver((entries) => {
+      const e = entries[0];
+      appleInView = e.isIntersecting;
+      if (!appleInView && appleRaf) { cancelAnimationFrame(appleRaf); appleRaf = null; }
+      else if (appleInView && !appleRaf && !document.hidden) {
+        appleT0 = performance.now();
+        appleRaf = requestAnimationFrame(appleTick);
+      }
+    }, { rootMargin: '120px' });
+    appleIO.observe(appleCanvas.parentElement || appleCanvas);
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && appleRaf) { cancelAnimationFrame(appleRaf); appleRaf = null; }
-      else if (!document.hidden && !appleRaf) { appleT0 = performance.now(); appleRaf = requestAnimationFrame(appleTick); }
+      else if (!document.hidden && !appleRaf && appleInView) { appleT0 = performance.now(); appleRaf = requestAnimationFrame(appleTick); }
     });
   }
 

@@ -523,7 +523,9 @@ body {
   transition: transform .3s var(--ease);
 }
 
-@media (max-width: 1024px) {
+/* Burger / mobile drawer kicks in ONLY below 768px (phones). iPad portrait
+   and up keep the inline link bar. */
+@media (max-width: 767px) {
   .nav__burger { display: inline-flex; }
   .nav__links {
     position: absolute;
@@ -550,6 +552,12 @@ body {
     transform: translateY(0);
     pointer-events: auto;
   }
+}
+/* iPad-sized inline nav: trim the link padding/font a touch so the bar
+   doesn't push the logo or telegram-CTA off-edge on narrow tablets. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .nav__links { gap: 2px; }
+  .nav__links a { padding: 8px 10px; font-size: 12.5px; }
 }
 @media (max-width: 600px) { .nav__cta { display: none; } }
 
@@ -774,6 +782,255 @@ body {
 @media (max-width: 480px) {
   .hero__chips { gap: 12px 18px; }
   .hero__chips li { font-size: 10px; }
+}
+/* ============================================================
+   HERO eyebrow + chips — moved OUT of .hero__inner so they
+   can pin to the edges of .hero on desktop. On mobile/iPad
+   they stay in flow as direct children of .hero, sandwiching
+   the centered .hero__inner block.
+   ============================================================ */
+
+/* Base (all sizes): keep them content-sized (don't let align-items: stretch
+   on .hero spread them full-width) and layer above the canvas backgrounds. */
+.hero > .hero__eyebrow {
+  align-self: center;
+  position: relative;
+  z-index: 3;
+  /* Match the chips pill: dark glass instead of the default white tint that
+     .eyebrow uses elsewhere on the page. Scoped to .hero — other section
+     eyebrows keep their original look. */
+  background: rgba(8, 11, 20, 0.38);
+  border-color: var(--line);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+.hero > .hero__chips {
+  align-self: center;
+  position: relative;
+  z-index: 3;
+  /* Dark glass pill — same language as the desktop chips, so the look is
+     consistent across mobile / iPad / desktop. */
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(8, 11, 20, 0.38);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  /* Chips were originally INSIDE .hero__inner which has padding-bottom: 40px.
+     Now that they live below it, that padding sits between CTA and chips —
+     cancel it with a -40px top margin so the visual gap (CTA → chips) is
+     exactly the original 28px (.hero__cta margin-bottom). */
+  margin-top: -40px;
+  margin-bottom: 4px;
+}
+
+/* Phone — let the chips wrap inside the pill, shrink dot+gap+font so the
+   pill stays readable, not chunky. */
+@media (max-width: 600px) {
+  .hero > .hero__chips {
+    gap: 8px 14px;
+    padding: 8px 14px;
+    /* Avoid edge-hugging — match container side padding. */
+    max-width: calc(100% - 40px);
+  }
+  .hero > .hero__chips li { font-size: 10px; letter-spacing: .1em; }
+}
+
+/* Tiny phones — slightly tighter padding + smaller chip-dot to fit. */
+@media (max-width: 380px) {
+  .hero > .hero__chips {
+    gap: 6px 10px;
+    padding: 7px 12px;
+  }
+}
+
+/* iPad + desktop (≥768px): SAME scheme — eyebrow pinned to top under the
+   nav, chips pinned to the bottom above the marquee, heading/lede/CTA
+   centered vertically. iPad-specific tuning is layered below for the
+   768–1100px range; desktop (≥1101px) keeps the values approved earlier. */
+@media (min-width: 768px) {
+  .hero { justify-content: center; }
+  /* IMPORTANT: don't use `transform: translateX(-50%)` for centering here —
+     [data-reveal] uses transform: translateY for the reveal animation and
+     would clobber the X-centering. Use auto margins on left/right instead. */
+  .hero > .hero__eyebrow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    max-width: calc(100% - 80px);
+    z-index: 4;
+    margin-bottom: 0;
+    background: rgba(8, 11, 20, 0.38);
+    border-color: var(--line);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  }
+  .hero > .hero__chips {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    max-width: calc(100% - 80px);
+    margin-top: 0;
+    margin-bottom: 0;
+    z-index: 3;
+  }
+}
+
+/* iPad range (768–1100px): tighter spacing because the hero is shorter
+   (920px cap from .hero base) and the nav is denser. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hero { padding-top: 100px; padding-bottom: 70px; }
+  .hero > .hero__eyebrow { top: 70px; }
+  .hero > .hero__chips {
+    bottom: 22px;
+    padding: 9px 18px;
+    gap: 18px;
+  }
+  .hero > .hero__chips li { font-size: 11px; }
+}
+
+/* Desktop (≥1101px): values approved earlier — do not change. */
+@media (min-width: 1101px) {
+  .hero { padding-top: 160px; padding-bottom: 90px; }
+  .hero > .hero__eyebrow { top: 78px; }
+  .hero > .hero__chips {
+    bottom: 28px;
+    padding: 10px 22px;
+    gap: 22px;
+  }
+  .hero > .hero__chips li { font-size: 11.5px; }
+}
+
+/* ============================================================
+   PHONE-ONLY (≤767px): mirror the desktop scheme — eyebrow pinned
+   to top, chips pinned to bottom, heading+lede centered. The two
+   hero CTAs are hidden in favor of the floating Telegram badge.
+   Does NOT touch iPad (≥768px) or desktop (≥1101px).
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Hide the in-hero CTAs — replaced by the floating Telegram badge. */
+  .hero .hero__cta { display: none; }
+
+  .hero { justify-content: center; padding-top: 96px; padding-bottom: 84px; }
+
+  .hero > .hero__eyebrow {
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    z-index: 4;
+    margin-bottom: 0;
+  }
+
+  .hero > .hero__chips {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    margin-top: 0;
+    margin-bottom: 0;
+    z-index: 3;
+    /* Smaller pill — less visual weight at the bottom. */
+    padding: 7px 14px;
+    gap: 6px 12px;
+  }
+  .hero > .hero__chips li {
+    font-size: 9.5px;
+    letter-spacing: .1em;
+    gap: 6px;
+  }
+  .hero > .hero__chips .chip-dot { width: 4px; height: 4px; }
+}
+
+@media (max-width: 380px) {
+  .hero > .hero__chips {
+    bottom: 12px;
+    padding: 6px 12px;
+    gap: 4px 8px;
+  }
+  .hero > .hero__chips li { font-size: 9px; letter-spacing: .08em; }
+}
+
+/* ============================================================
+   FLOATING TELEGRAM BADGE — phone-only mini CTA pill,
+   bottom-right, dismissable, slides in.
+   ============================================================ */
+.floating-tg {
+  display: none; /* desktop/iPad don't show it */
+  position: fixed;
+  z-index: 60;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 13, 22, 0.82);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+  pointer-events: none;
+}
+.floating-tg.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.floating-tg__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.floating-tg__link svg { color: var(--cyan); flex-shrink: 0; }
+.floating-tg__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-mute);
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.floating-tg__close:hover { background: rgba(255, 255, 255, 0.14); color: var(--ink); }
+.floating-tg__close:active { background: rgba(255, 255, 255, 0.2); }
+
+@media (max-width: 767px) {
+  /* Reveal the badge only on phone. JS handles show/dismiss state. */
+  .floating-tg { display: inline-flex; }
 }
 .hero__chips li {
   display: inline-flex;
